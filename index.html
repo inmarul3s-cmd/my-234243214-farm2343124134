@@ -37,7 +37,7 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
 .fl{position:fixed;font-weight:700;font-size:18px;color:#fff;text-shadow:0 2px 4px #000a;pointer-events:none;animation:up 1s forwards}
 @keyframes up{to{transform:translateY(-50px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.fl,.rdot{animation-duration:.01s}}
-/* تنسيق متكامل للموبايل: توزيع ذكي ومريح بين الأعلى واليمين والشمال */
+/* تنسيق متكامل للموبايل: جميع العناصر متقاربة في المنتصف وأزرار الجانبين كاملة */
 @media (max-width: 1024px) {
   #top {
     background: rgba(42, 30, 18, 0.94) !important;
@@ -55,13 +55,10 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
     overflow-x: auto !important;
     white-space: nowrap !important;
     align-items: center !important;
-    gap: 8px !important;
+    justify-content: center !important;
+    gap: 7px !important;
     scrollbar-width: none;
     z-index: 85 !important;
-  }
-  /* دفع أول زرار (الحفظ) للشمال عشان الموارد تتجمع جنب بعض على اليمين */
-  #sv {
-    margin-inline-start: auto !important;
   }
   #top::-webkit-scrollbar { display: none; }
 
@@ -70,9 +67,15 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
     flex-shrink: 0 !important;
   }
   #xb {
-    width: 42px !important;
+    width: 40px !important;
     height: 7px !important;
     flex-shrink: 0 !important;
+  }
+
+  /* إلغاء التباعد التلقائي عشان كل عناصر البار العلوي تلزق جنب بعض */
+  #top button, #top button ~ button {
+    margin-inline-start: 0 !important;
+    margin-inline-end: 0 !important;
   }
 
   /* أول 9 أزرار في عمود الشمال */
@@ -83,7 +86,7 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
     width: 32px !important;
     height: 27px !important;
     padding: 0 !important;
-    font-size: 14px !important;
+    font-size: 15px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -100,7 +103,7 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
   #top button:nth-of-type(8) { top: 216px !important; }
   #top button:nth-of-type(9) { top: 246px !important; }
 
-  /* زرار الحفظ 💾 جوه البار اللي فوق + زرار الهدية والإنجازات */
+  /* زرار الحفظ 💾 + الهدية 🎁 + الإنجازات 🏆 جنب بعض جوه البار العلوي */
   #sv, .top-moved-btn {
     position: static !important;
     width: 26px !important;
@@ -112,7 +115,6 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
     justify-content: center !important;
     border-radius: 7px !important;
     flex-shrink: 0 !important;
-    margin: 0 !important;
   }
 
   /* عمود الأدوات على اليمين (#ut) */
@@ -879,13 +881,19 @@ setInterval(save,20000);addEventListener('pagehide',save);document.addEventListe
 var _gok=0;try{_gok=sessionStorage.getItem('g_ok');sessionStorage.removeItem('g_ok')}catch(e){}if(!CUR_U&&G.fresh&&!_gok)authUI('in');if(G.fresh){modal('<h2>🌾 أهلاً في مزرعة الحصاد</h2><p style="line-height:1.8">الصعوبة: <b>متوسطة</b>.<br>🚶 تحرّك بـ <b>WASD</b> أو الأسهم، أو اضغط على الأرض وشخصيتك تمشي لحد هناك، أو اسحب على الشاشة لتحريك الكاميرا.<br>🌱 قف جنب الأرض واضغط زر التفاعل (أو <b>E</b> / المسافة) لتزرع أو تحصد.<br>🐑 قف جنب الخروف لتأكله أو تجمع صوفه. الحيوانات لازم تتأكل <b>علف</b> وإلا بتوقف الإنتاج — اشتريه من 🛒 المتجر.<br>🐦 اجري على الغربان والأرانب عشان تطردها.<br>🖐️ اضغط واسحب على عدة حقول لزرعها أو حصادها مرة واحدة.<br>💾 تقدمك بيتحفظ تلقائياً.</p>')}
 })();
 // 1. ترتيب الأيقونات ونقل الهدية والإنجازات للبار العلوي على الموبايل
+// 1. ضبط الأيقونات بدقة تامة ونقل الهدية والإنجازات للبار العلوي
+const MOBILE_ICONS = {
+  'prof': '🏡', 'shop': '🛒', 'news': '📰',
+  'ship': '🚢', 'air': '✈️', 'trn': '🚂',
+  'twn': '🏙️', 'ngh': '🏘️', 'val': '🚐'
+};
+
 function setupMobileLayout() {
   if (window.innerWidth <= 1024) {
     const topBar = document.getElementById('top');
     const rewBtn = document.querySelector('#ut [data-u2="rew"]');
     const achBtn = document.querySelector('#ut [data-u2="ach"]');
     
-    // نقل زرار الهدية والإنجازات للبار اللي فوق عشان الشريط اليمين يبان كله
     if (rewBtn && rewBtn.parentElement.id === 'ut') {
       rewBtn.classList.add('top-moved-btn');
       topBar.appendChild(rewBtn);
@@ -895,20 +903,21 @@ function setupMobileLayout() {
       topBar.appendChild(achBtn);
     }
 
-    // استخراج الإيموجي فقط لأزرار الشمال والحفظ
+    // وضع الأيقونة الثابتة الواضحة لكل زرار في الشمال + زرار الحفظ
     document.querySelectorAll('#top button').forEach(btn => {
       if (btn.classList.contains('top-moved-btn')) return;
-      const text = btn.textContent.trim();
-      const emojiMatch = text.match(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/u);
-      if (emojiMatch && btn.textContent !== emojiMatch[0]) {
-        btn.textContent = emojiMatch[0];
+      const m = btn.dataset.m;
+      if (m && MOBILE_ICONS[m]) {
+        if (btn.textContent !== MOBILE_ICONS[m]) btn.textContent = MOBILE_ICONS[m];
+      } else if (btn.id === 'sv') {
+        if (btn.textContent !== '💾') btn.textContent = '💾';
       }
     });
   }
 }
 window.addEventListener('load', setupMobileLayout);
 window.addEventListener('resize', setupMobileLayout);
-setInterval(setupMobileLayout, 800);
+setInterval(setupMobileLayout, 500);
 
 // 2. زوم بصابعين يعمل 100% على شاشة اللعبة
 let lastPinchDist = null;
