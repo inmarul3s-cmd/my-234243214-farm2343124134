@@ -37,66 +37,78 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
 .fl{position:fixed;font-weight:700;font-size:18px;color:#fff;text-shadow:0 2px 4px #000a;pointer-events:none;animation:up 1s forwards}
 @keyframes up{to{transform:translateY(-50px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.fl,.rdot{animation-duration:.01s}}
-/* تنسيق متكامل للموبايل: إظهار الرموز بوضوح وتظبيط شريط الموارد */
+/* تنسيق متكامل للموبايل: شريط علوي رفيع + شريطين يمين وشمال مظبوطين 100% */
 @media (max-width: 1024px) {
   #top {
     background: rgba(42, 30, 18, 0.92) !important;
     border: 2px solid #5c3d22 !important;
     border-radius: 20px !important;
-    padding: 3px 12px !important;
-    pointer-events: auto !important;
+    padding: 3px 10px !important;
     width: auto !important;
+    max-width: calc(100vw - 95px) !important;
     left: 50% !important;
-    transform: translateX(-50%) !important;
+    margin-left: calc(-1 * min(45vw, 210px)) !important; /* توسيط بدون transform عشان الأزرار الشمال متهربش */
     top: 6px !important;
-    display: inline-flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 8px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
     white-space: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    scrollbar-width: none;
   }
+  #top::-webkit-scrollbar { display: none; }
 
-  /* تحويل أزرار التنقل لعمود رفيع على الشمال مع إظهار الرمز */
+  .pill {
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+    flex-shrink: 0 !important;
+  }
+  #xp-bar { width: 45px !important; }
+
+  /* عمود الأزرار على الشمال */
   #top button {
     pointer-events: auto !important;
     position: fixed !important;
     left: 6px !important;
-    width: 34px !important;
-    height: 30px !important;
+    width: 32px !important;
+    height: 28px !important;
     padding: 0 !important;
-    font-size: 16px !important;
+    font-size: 15px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    border-radius: 10px !important;
+    border-radius: 9px !important;
     z-index: 90 !important;
   }
 
-  /* ترتيب الأزرار على الشمال تحت بعض */
-  #top button:nth-of-type(1) { top: 2px !important; }
-  #top button:nth-of-type(2) { top: 36px !important; }
+  #top button:nth-of-type(1) { top: 6px !important; }
+  #top button:nth-of-type(2) { top: 38px !important; }
   #top button:nth-of-type(3) { top: 70px !important; }
-  #top button:nth-of-type(4) { top: 104px !important; }
-  #top button:nth-of-type(5) { top: 138px !important; }
-  #top button:nth-of-type(6) { top: 172px !important; }
-  #top button:nth-of-type(7) { top: 206px !important; }
-  #top button:nth-of-type(8) { top: 240px !important; }
-  #top button:nth-of-type(9) { top: 274px !important; }
-  #top button:nth-of-type(10) { top: 308px !important; }
+  #top button:nth-of-type(4) { top: 102px !important; }
+  #top button:nth-of-type(5) { top: 134px !important; }
+  #top button:nth-of-type(6) { top: 166px !important; }
+  #top button:nth-of-type(7) { top: 198px !important; }
+  #top button:nth-of-type(8) { top: 230px !important; }
+  #top button:nth-of-type(9) { top: 262px !important; }
+  #top button:nth-of-type(10) { top: 294px !important; }
 
-  /* الشريط الجانبي اليمين */
+  /* عمود الأدوات على اليمين - مضبوط بالكامل حتى في ملء الشاشة */
   #side-tools {
-    top: 8px !important;
+    top: 6px !important;
     right: 6px !important;
-    gap: 4px !important;
-    max-height: 94vh !important;
-    overflow-y: auto !important;
+    gap: 3px !important;
+    max-height: 96vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
   }
   .tool-btn {
-    width: 32px !important;
-    height: 32px !important;
-    font-size: 14px !important;
-    border-radius: 10px !important;
+    width: 29px !important;
+    height: 29px !important;
+    font-size: 13px !important;
+    border-radius: 8px !important;
+    flex-shrink: 0 !important;
   }
 }
 </style>
