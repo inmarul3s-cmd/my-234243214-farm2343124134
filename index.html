@@ -6,11 +6,8 @@
 <title>مزرعة الحصاد</title>
 <meta name="claude:search" content="مزرعة الحصاد لعبة مزرعة ثلاثية الأبعاد بالعربية تشبه Hay Day. تزرع وتحصد محاصيل، وتشتري خرافاً وكلباً وقطة وعمالاً، وتطرد الغربان والأرانب التي تخرب المحاصيل، وتنجز مهام، وتوسّع مزرعتك، وتسلّم طلبات السفينة مقابل ألماس، وتربّي سمك في البحيرة. يُحفظ التقدم تلقائياً.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="https://jsdelivr.net"></script>
 <script>
-if (typeof THREE === 'undefined') {
-  document.write('<script src="https://unpkg.com"><\/script>');
-}
+document.write('<scr'+'ipt src="https://cdnjs.cloud'+'flare.com'+'/ajax/libs/three.js/r128/three.min.js"><\/scr'+'ipt>');
 </script>
 <style>
 :root{--panel:#fff6dc;--ink:#3b2a14;--accent:#f2a20c;--line:#d9c08a;
@@ -859,7 +856,7 @@ var last=performance.now();function loop(n){var dt=Math.min(.1,(n-last)/1000);la
 setInterval(save,20000);addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
 var _gok=0;try{_gok=sessionStorage.getItem('g_ok');sessionStorage.removeItem('g_ok')}catch(e){}if(!CUR_U&&G.fresh&&!_gok)authUI('in');if(G.fresh){modal('<h2>🌾 أهلاً في مزرعة الحصاد</h2><p style="line-height:1.8">الصعوبة: <b>متوسطة</b>.<br>🚶 تحرّك بـ <b>WASD</b> أو الأسهم، أو اضغط على الأرض وشخصيتك تمشي لحد هناك، أو اسحب على الشاشة لتحريك الكاميرا.<br>🌱 قف جنب الأرض واضغط زر التفاعل (أو <b>E</b> / المسافة) لتزرع أو تحصد.<br>🐑 قف جنب الخروف لتأكله أو تجمع صوفه. الحيوانات لازم تتأكل <b>علف</b> وإلا بتوقف الإنتاج — اشتريه من 🛒 المتجر.<br>🐦 اجري على الغربان والأرانب عشان تطردها.<br>🖐️ اضغط واسحب على عدة حقول لزرعها أو حصادها مرة واحدة.<br>💾 تقدمك بيتحفظ تلقائياً.</p>')}
 })();
-// ترتيب أزرار الموبايل بأمان وبدون ضغط على المتصفح
+// نقل أزرار الشمال لصندوق مستقل وتثبيت أيقوناتها للأبد بدون ما اللعبة تغيرها
 const MOBILE_ICONS = {
   'prof': '🏡', 'shop': '🛒', 'news': '📰',
   'ship': '🚢', 'air': '✈️', 'trn': '🚂',
@@ -867,38 +864,36 @@ const MOBILE_ICONS = {
 };
 
 function setupMobileLayout() {
-  if (window.innerWidth > 1024) return;
-  const topBar = document.getElementById('top');
-  if (!topBar) return;
-
-  let leftBar = document.getElementById('left-tools');
-  if (!leftBar) {
-    leftBar = document.createElement('div');
-    leftBar.id = 'left-tools';
-    document.body.appendChild(leftBar);
-  }
-
-  Object.keys(MOBILE_ICONS).forEach(m => {
-    const btn = document.querySelector(`button[data-m="${m}"]`);
-    if (btn) {
-      if (btn.parentElement !== leftBar) leftBar.appendChild(btn);
-      if (btn.textContent !== MOBILE_ICONS[m]) btn.textContent = MOBILE_ICONS[m];
+  if (window.innerWidth <= 1024) {
+    const topBar = document.getElementById('top');
+    let leftBar = document.getElementById('left-tools');
+    if (!leftBar) {
+      leftBar = document.createElement('div');
+      leftBar.id = 'left-tools';
+      document.body.appendChild(leftBar);
     }
-  });
 
-  const svBtn = document.getElementById('sv');
-  if (svBtn && svBtn.textContent !== '💾') svBtn.textContent = '💾';
+    Object.keys(MOBILE_ICONS).forEach(m => {
+      const btn = document.querySelector(`button[data-m="${m}"]`);
+      if (btn) {
+        if (btn.parentElement.id !== 'left-tools') leftBar.appendChild(btn);
+        // تثبيت الأيقونة ومنع اللعبة من كتابة نص طويل جواها
+        if (btn.innerHTML !== MOBILE_ICONS[m]) btn.innerHTML = MOBILE_ICONS[m];
+      }
+    });
 
-  const rewBtn = document.querySelector('#ut [data-u2="rew"]');
-  const achBtn = document.querySelector('#ut [data-u2="ach"]');
-  if (rewBtn && rewBtn.parentElement !== topBar) topBar.appendChild(rewBtn);
-  if (achBtn && achBtn.parentElement !== topBar) topBar.appendChild(achBtn);
+    const svBtn = document.getElementById('sv');
+    if (svBtn && svBtn.innerHTML !== '💾') svBtn.innerHTML = '💾';
+
+    const rewBtn = document.querySelector('#ut [data-u2="rew"]');
+    const achBtn = document.querySelector('#ut [data-u2="ach"]');
+    if (rewBtn && rewBtn.parentElement.id === 'ut') topBar.appendChild(rewBtn);
+    if (achBtn && achBtn.parentElement.id === 'ut') topBar.appendChild(achBtn);
+  }
 }
-
-window.addEventListener('DOMContentLoaded', setupMobileLayout);
-window.addEventListener('load', setupMobileLayout);
+setupMobileLayout();
 window.addEventListener('resize', setupMobileLayout);
-setInterval(setupMobileLayout, 1000);
+setInterval(setupMobileLayout, 100);
 
 // 2. زوم بصابعين يعمل 100% على شاشة اللعبة
 let lastPinchDist = null;
