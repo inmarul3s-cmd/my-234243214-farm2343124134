@@ -761,40 +761,46 @@ function say(a){if(!box)make();q=G.gd.q=a.slice();box.classList.remove('h');type
 window.samAdv=function(key,msg){var d=G.gd;if(!d)return;d.told=d.told||{};if(d.told[key])return;d.told[key]=1;say(msg);save()};
 var noFS=function(){var el=document.documentElement;return !(el.requestFullscreen||el.webkitRequestFullscreen)};
 var STEPS=[
-[['أهلاً بيك في مزرعتك يا صاحبي! 🌾 أنا فزاع، وهفضل جنبك خطوة بخطوة عشان مزرعتك تكبر وتبقى أحلى مزرعة.','وبمناسبة بدايتك الحلوة جهزتلك هدية ترحيبية مخصوص 🎁 افتح صندوق المكافآت على اليمين واستلمها!'],function(){return !dailyAvail()}],
+[['أهلاً بيك في مزرعتك يا صاحبي! 🌾 أنا فزاع، وهفضل جنبك خطوة بخطوة عشان مزرعتك تكبر وتبقى أجمل مزرعة.','وبمناسبة بدايتك الحلوة جهزتلك هدية ترحيبية مخصوص 🎁 افتح صندوق المكافآت على اليمين واستلمها!'],function(){return !dailyAvail()}],
 [['عاش يا بطل! 🥳 ولسه المفاجآت مخلصتش، ليك لفّة مجانية في عجلة الحظ 🎡 اضغط على زر العجلة وجرّب حظك!'],function(){return G.wh==dkey()}],
 [['جميل أوي! ✨ اقفل النافذة دلوقتي عشان نبدأ شغل المزرعة الممتع.'],function(){return $('#md').classList.contains('h')}],
 [['نصيحة: اضغط ⛶ (ملء الشاشة) فوق على اليمين، التجربة بتبقى أحلى بكتير!'],function(){var d=G.gd;if(!d.fsAt)d.fsAt=Date.now();return !!(document.fullscreenElement||document.webkitFullscreenElement)||noFS()||Date.now()-d.fsAt>15000}],
-[['يلا نزرع! القمح بيتشترى الأول 🛒 افتح المتجر وروح على تبويب 🌾 محاصيل وأشجار، واشتري القمح مرتين (6 حبات).'],function(){return G.inv.wheat>=6||G.st.pl>G.gd.pl}],
-[['تمام! اختار 🌾 قمح من الشريط تحت، وبعدين اضغط أو اسحب بصابعك باستمرار على 3 حقول فاضية لزرعها مرة واحدة!'],function(){return G.st.pl>=G.gd.pl+3}],
-[['القمح بياخد 45 ثانية يكبر 🌱'+(G.fert>0?' ومعاك '+G.fert+' 🧪 سماد هدية: اضغط على أي محصول بينمو واسحب السماد من الشريط تحت نحو المحصول عشان ينمو أسرع!':'')+' ولما يستوي بيلمع: اضغط عليه أو اسحب فوق الحقول عشان تحصده دفعة واحدة!'],function(){return G.st.h>=G.gd.h+3}],
-[['أول حصاد! 🎉 ازرع تاني حقلين على الأقل 🌱 واللي يفضل معاك هتبيعه لزائر جاي على الطريق.'],function(){return G.st.pl>=G.gd.pl+5}],
+[['يلا نزرع! القمح بيتشترى الأول 🛒 افتح المتجر وروح على تبويب 🌾 محاصيل وأشجار.','اشتري القمح مرتين (6 حبات) عشان نزرع حقولنا.'],function(){return G.inv.wheat>=6||G.st.pl>G.gd.pl}],
+[['تمام! اختار 🌾 قمح من الشريط تحت، واضغط أو اسحب باستمرار على 3 حقول فاضية لزرعها!'],function(){return G.st.pl>=G.gd.pl+3}],
+[['القمح بياخد 45 ثانية يكبر 🌱'+(G.fert>0?' (تقدر تضغط على المحصول وتسحب 🧪 السماد لتسريعه)':''),'وعشان مانضيعش وقت، تعالى نروح حظيرة الخراف 🐑! اضغط على خروف جعان عشان تأكله.'],function(){return G.st.fe>0||G.sheep.some(function(s){return s.fd})||G.st.h>=G.gd.h+3}],
+[['برافو عليك! 🥣 الخروف شبع وبيجهّز الصوف 🧶.','ولما العلف يخلص تقدر تشتريه من المتجر 🛒، أو تصنعه بنفسك لما يفتح معاك «مصنع العلف 🌾» في مستوى 3.'],function(){return G.sheep.some(function(s){return s.w<=0&&s.fd})||G.st.w>0||G.st.h>=G.gd.h+3}],
+[['الصوف جاهز فوق الخروف 🧶! اضغط عليه عشان تجمع الصوف وتكسب دهب وخبرة.'],function(){return G.st.w>0}],
+[['يا سلام على الشغل العالي! 🎉 الصوف ده تقدر تصنع بيه أقمشة في النول 🧶 أو تبيعه للسفينة والزوار.','ملحوظة مهمة يا صاحبي: النول 🧶 لسه مقفول حالياً وهيفتح معاك في مستوى 5 (تشتريه من المتجر 🛒)، والسفينة 🚢 هتفتح في مستوى 6 — فدلوقتي تقدر تبيع الصوف للزوار أو في متجر الطريق 🏪!','ودلوقتي يلا نحصد القمح اللي استوى وبيلمع في الحقول 🌾!'],function(){return G.st.h>=G.gd.h+3}],
+[['أول حصاد! 🎉 ازرع تاني حقلين قمح على الأقل 🌱 واللي يفضل معاك هتبيعه لزائر جاي على الطريق.'],function(){return G.st.pl>=G.gd.pl+5}],
 [null,function(){var d=G.gd;return !!d.vsold||(!!d.vq&&!G.vis.some(function(v){return v.tv}))}],
-[['برافو يا مزارع! 🎉 الزائر بيدفع أكتر من السوق، وكمان عندك 🏪 متجر الطريق (الكشك الخشبي جنب الحقول) تقدر تعرض فيه بضاعتك لأي زبون وتكسب دهب كتير!','وهجيلك مع كل حاجة جديدة تفتح معاك 💛'],function(){return true}]];
+[['برافو يا مزارع! 🎉 الزائر بيدفع أكتر من السوق، وكمان عندك 🏪 متجر الطريق جنب الحقول تقدر تعرض فيه بضاعتك لأي زبون.','وهجيلك مع كل حاجة جديدة تفتح معاك 💛'],function(){return true}]];
 var U=[
-[2,['فتح معاك الجزر 🥕 والدجاج 🐔 والأرانب والقطة 🐱! ابني الحظيرة من المتجر الأول وبعدين اشتري الحيوان، ولوحة الطلبات 📋 بتديك فلوس وخبرة حلوة.']],
+[2,['فتح معاك الجزر 🥕 والدجاج 🐔 والأرانب والقطة 🐱!','ابني الحظيرة من المتجر الأول وبعدين اشتري الحيوان، ولوحة الطلبات 📋 بتديك فلوس وخبرة حلوة.']],
 [3,['فتح الكلب 🐶 يطرد الغربان والأرانب المخربة، وكمان فتحت توسعة الأرض ومصنع العلف 🌾!']],
-[4,['خبر حلو! الجيران 🏘️ فتحوا أبوابهم.','في مزارعهم ممكن تلاقي أسعار رخيصة جداً ولقطة، وأحياناً غالية، فقارن الأسعار قبل ما تشتري!','تقدر تستثمر بذكاء: اشتري المحاصيل الرخيصة من مزارع الجيران وبيعها بربح أعلى في 🏪 متجر الطريق أو للزوار، وكمان ساعدهم في الديربي 🏇 عشان تكسب جوائز نادرة!']],
-[6,['السفينة 🚢 فتحت! جهّز صناديقها قبل ما تمشي، وهتاخد ألماس 💎 وأدوات تطوير.']],
-[8,['المخبز 🍞 فتح! حوّل القمح لخبز وفطائر وكيك بسعر أغلى بكتير.']],
-[10,['مصنع الألبان 🧀 فتح! حول اللبن لزبدة وجبن وكسب أرباح مضاعفة.']],
-[11,['الجريدة 📰 فتحت! فيها عروض بتتجدد كل 3 دقايق، تقدر تشتري منها أدوات ومحاصيل ناقصاك.']],
-[15,['المنجم ⛏️ فتح! استخرج فحم ومعادن وأدوات تطوير ثمينة.']],
-[16,['الوادي 🚐 فتح! فعاليات موسمية بطلبات وجوائز خاصة.']],
-[20,['النحل 🐝 فتح! ربّي خلايا النحل واجمع العسل الصافي.']],
-[21,['البلدة 🏙️ فتحت! استقبل زوار القطار ورقّي محلات بلدتك تكسب أكتر.']],
-[26,['القطار 🚂 وصل! حمّل عرباته بالمطلوب قبل ما يمشي.']],
-[31,['الطائرة ✈️ فتحت! طلبات كبيرة بوقت محدود وجوائزها أعلى.']]];
-function news(l){var a=[];[CR,FR,PENCFG,FAC,DEC].forEach(function(o){Object.keys(o).forEach(function(k){if(o[k].lv===l&&l>1)a.push(o[k].e+' '+o[k].n)})});return a}
+[4,['خبر حلو! الجيران 🏘️ فتحوا أبوابهم.','في مزارعهم ممكن تلاقي أسعار رخيصة جداً ولقطة، وأحياناً غالية، فقارن الأسعار قبل ما تشتري!','استثمر بذكاء: اشتري المحاصيل الرخيصة من الجيران وبيعها بربح أعلى في 🏪 متجر الطريق، وساعدهم في الديربي 🏇!']],
+[6,['السفينة 🚢 فتحت!','جهّز صناديقها قبل ما تمشي، وهتاخد ألماس 💎 وأدوات تطوير نادرة.']],
+[11,['الجريدة 📰 فتحت!','فيها عروض بتتجدد كل 3 دقايق، تقدر تشتري منها أدوات ومحاصيل ناقصاك.']],
+[16,['الوادي 🚐 فتح!','فعاليات موسمية بطلبات وجوائز خاصة.']],
+[20,['النحل 🐝 فتح!','ربّي خلايا النحل واجمع العسل الصافي.']],
+[21,['البلدة 🏙️ فتحت!','استقبل زوار القطار ورقّي محلات بلدتك تكسب أكتر.']],
+[26,['القطار 🚂 وصل!','حمّل عرباته بالمطلوب قبل ما يمشي.']],
+[31,['الطائرة ✈️ فتحت!','طلبات كبيرة بوقت محدود وجوائزها أعلى.']]];
+function news(l){var a=[];[CR,FR,PENCFG,DEC].forEach(function(o){Object.keys(o).forEach(function(k){if(o[k].lv===l&&l>1)a.push(o[k].e+' '+o[k].n)})});return a}
 var hc=document.createElement('style');hc.textContent='#gh{position:fixed;z-index:210;width:56px;height:70px;margin-left:-28px;pointer-events:none;transform-origin:28px 0;display:none}#gh svg{width:100%;height:100%;filter:drop-shadow(0 3px 4px #0006);animation:poke .8s ease-in-out infinite}@keyframes poke{0%,100%{transform:translateY(14px)}50%{transform:translateY(1px)}}#gh.sw svg{animation:swp 1.2s ease-in infinite}@keyframes swp{0%{transform:translateY(60px);opacity:0}20%{opacity:1}85%{transform:translateY(-60px);opacity:1}100%{transform:translateY(-60px);opacity:0}}#gh.swd svg{animation:swd 1.2s ease-in infinite}@keyframes swd{0%{transform:translateY(-60px);opacity:0}20%{opacity:1}85%{transform:translateY(60px);opacity:1}100%{transform:translateY(60px);opacity:0}}';document.head.appendChild(hc);
 var hand=document.createElement('div');hand.id='gh';hand.innerHTML='<svg viewBox="0 0 56 70"><path d="M22 6q6-9 12 0v24q12-4 18 3 3 16-8 27H17Q6 50 3 36q3-7 12 1l7 6z" fill="#d9a55c" stroke="#6b451d" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 31v9M43 32v9M22 44q9 7 24 2" stroke="#6b451d" stroke-width="2" stroke-dasharray="3 3" fill="none"/><path d="M16 58h29v9H16z" fill="#c8503c" stroke="#6b451d" stroke-width="2"/><path d="M19 67l-4 3M28 67v3M38 67l4 3" stroke="#e8b83e" stroke-width="3"/></svg>';document.body.appendChild(hand);
 function q1(s){var e=document.querySelector(s);return e&&e.getClientRects().length&&!e.disabled?e:null}
 function plot(ok){for(var i=0;i<G.plots.length;i++)if(pl[i]&&ok(G.plots[i])){var p=pl[i].g.position,v=new THREE.Vector3(p.x,.3,p.z).project(CM);if(Math.abs(v.x)<.9&&Math.abs(v.y)<.85)return{x:(v.x+1)/2*innerWidth,y:(1-v.y)/2*innerHeight}}}
+function sheepPt(rdOnly){for(var i=0;i<sh.length;i++){var d=G.sheep[i];if(rdOnly?(d.w<=0&&d.fd):!d.fd){var p=sh[i].m.position,v=new THREE.Vector3(p.x,.8,p.z).project(CM);if(v.z<1&&Math.abs(v.x)<.9&&Math.abs(v.y)<.85)return{x:(v.x+1)/2*innerWidth,y:(1-v.y)/2*innerHeight}}}}
 function inV(el){var b=$('#bx'),md=!$('#md').classList.contains('h');if(!el)return true;var r=el.getBoundingClientRect();if(md&&b&&b.contains(el)){var c=b.getBoundingClientRect();return r.top>=c.top-2&&r.bottom<=Math.min(c.bottom,innerHeight)-8}return r.top>=0&&r.bottom<=innerHeight-4}
 function visBtn(el){if(!el)return null;if(inV(el))return el;var r=el.getBoundingClientRect(),up=r.bottom>innerHeight-8,b=$('#bx'),md=!$('#md').classList.contains('h'),boxR=(md&&b&&b.contains(el))?b.getBoundingClientRect():r;return{swipe:up?1:2,x:boxR.left+boxR.width/2-28,y:up?Math.min(boxR.bottom,innerHeight)-70:Math.max(boxR.top,10)+70}}
 function closeT(){return visBtn(q1('#md [data-x]'))}
 function seedFlow(md,close){if(md)return close;if(G.sel!='wheat')return q1('#seeds [data-s="wheat"]');return plot(function(p){return!p.c})}
 function rewFlow(md,close){var hasD=dailyAvail(),hasW=G.wh!=dkey();if(!hasD&&!hasW)return md?close:null;if(!md)return q1('[data-u2="rew"]');if(hasD){var dr=q1('#md [data-dr]');if(dr)return visBtn(dr)}if(hasW){if(q1('#whl')){var sp=q1('#md [data-spin="free"]');if(sp)return visBtn(sp);return null}var wl=q1('#md [data-wl]');if(wl)return visBtn(wl)}return null}
+function facPos(id){if(id=='bk')return BK;if(id=='dk')return DK;if(id=='mn')return MN;return FP(id.slice(2))}
+function facFlow(d,md,close){var f=d.ftrack;if(!f)return null;var id=f.id,built=(id=='bk'?G.bk:id=='dk'?G.dk:id=='mn'?G.mn:G.fb[id.slice(2)]);
+if(!built){if(G.coins<f.pr)return null;if(!md)return visBtn(q1('button[data-m="shop"]'));return visBtn(q1('#md [data-a="'+id+'"]'))||visBtn(q1('#md [data-tb="1"]'))||close}
+if(md){var col=q1('#md [data-fc]')||q1('#md [data-bc]')||q1('#md [data-dc]');if(col)return visBtn(col);var mk2=q1('#md [data-fm]')||q1('#md [data-bk]')||q1('#md [data-dm]')||q1('#md [data-dig]');if(mk2)return visBtn(mk2);return null}
+var p=facPos(id),v=new THREE.Vector3(p.x,1.2,p.z).project(CM);if(v.z<1&&Math.abs(v.x)<.9&&Math.abs(v.y)<.85)return{x:(v.x+1)/2*innerWidth,y:(1-v.y)/2*innerHeight};return null}
 function target(){var d=G.gd,md=!$('#md').classList.contains('h'),au=$('#auth');if(!d||(au&&!au.classList.contains('h')))return;
 if(box&&!box.classList.contains('h'))return;
 var close=md&&closeT(),s=d.step;
@@ -805,15 +811,18 @@ if(!md&&s>=STEPS.length&&(dailyAvail()||G.wh!=dkey()))return q1('[data-u2="rew"]
 if(!md&&d.vhint&&!d.vsold){var j=G.vis.findIndex(function(v){return v.st==1&&v.k+':'+v.n==d.vhint});if(j<0)d.vhint=null;else if(visMs[j]){var o=visMs[j].m||visMs[j],z=new THREE.Vector3(o.position.x,1,o.position.z).project(CM);if(Math.abs(z.x)<.9&&Math.abs(z.y)<.85)return{x:(z.x+1)/2*innerWidth,y:(1-z.y)/2*innerHeight}}}
 if(md&&d.vhint&&q1('#md [data-vs]')){d.vhint=null}
 if(md&&!d.vsold){var vb=q1('#md [data-vs$=":1"]');if(vb)return vb}
-if(s>=STEPS.length){if(!d.hint)return;return md?null:q1('button[data-m="'+d.hint+'"]')}
+if(s>=STEPS.length){var ff=facFlow(d,md,close);if(ff)return ff;if(!d.hint)return;return md?null:visBtn(q1('button[data-m="'+d.hint+'"]'))}
 if(s==0)return rewFlow(md,close);
 if(s==1)return rewFlow(md,close);
 if(s==2)return md?close:null;
 if(s==3)return md?close:q1('[data-u2="full"]');
 if(s==4){if((G.inv.wheat||0)>=6)return md?close:null;if(!md)return visBtn(q1('button[data-m="shop"]'));return visBtn(q1('#md [data-a="cr_wheat"]'))||visBtn(q1('#md [data-tb="2"]'))||close}
 if(s==5)return seedFlow(md,close);
-if(s==6)return close||plot(function(p){return p.c&&p.t>=CR[p.c].g});
-if(s==7){if(!(G.inv.wheat>0))return md?close:null;return seedFlow(md,close)}
+if(s==6)return close||sheepPt(0);
+if(s==7)return null;
+if(s==8)return close||sheepPt(1);
+if(s==9)return close||plot(function(p){return p.c&&p.t>=CR[p.c].g});
+if(s==10){if(!(G.inv.wheat>0))return md?close:null;return seedFlow(md,close)}
 return md?close:null}
 setInterval(function(){var t=target();if(!t){hand.style.display='none';return}var x=t.x,y=t.y;if(t.getBoundingClientRect){var r=t.getBoundingClientRect();x=r.left+r.width/2;if(x>innerWidth-70)x=r.left+10;y=Math.min(r.top+r.height*.65,innerHeight-60)}hand.style.display='block';hand.style.left=x+'px';hand.style.top=y+'px';hand.className=t.swipe==1?'sw':t.swipe==2?'swd':'';hand.style.transform=t.swipe?'none':'rotate(-45deg)'},120);
 var TIP={nail:'بيوسّع المخزن والأرض',plank:'بيوسّع المخزن والسايلو والأرض',bolt:'بيوسّع السايلو والأرض',axe:'بيقطع الشجيرات الكثيفة',saw:'بينشر الأشجار الكبيرة',tnt:'بيفجّر الصخور الكبيرة',gem:'بيسرّع الانتظار'};
@@ -834,12 +843,31 @@ function adv(key,msg){var d=G.gd;if(!d||!box)return;d.told=d.told||{};if(d.told[
 function toolTip(k){adv('t_'+k,['دي '+TL[k].e+' '+TL[k].n+'! '+TIP[k]+'.'])}
 function toolWays(){return 'الأدوات بتيجي من: الحصاد، صناديق الكنز، القطار'+(G.lv>=6?'، السفينة':'')+(G.lv>=31?'، الطائرة':'')+(G.lv>=15?'، المنجم':'')+(G.lv>=11?'، أو اشتريها من الجريدة 📰':'')+(G.lv>=4?'، وديربي الجيران 🏘️':'')+'.'}
 var rawToast=toast;toast=function(m){rawToast(m);var s=String(m);
-if(s.indexOf('لا تملك')>=0&&(!G.gd||G.gd.step>=6))adv('nocrop',['المحصول خلص منك؟ متقلقش! اشتريه من 🛒 المتجر (قسم المحاصيل).'+(G.lv>=4?' أو اشتريه بسعر أرخص من الجيران 🏘️!':'')+(G.lv>=11?' وكمان بص في الجريدة 📰.':'')]);
+if(s.indexOf('لا تملك')>=0&&(!G.gd||G.gd.step>=10))adv('nocrop',['المحصول خلص منك؟ متقلقش! اشتريه من 🛒 المتجر (قسم المحاصيل).'+(G.lv>=4?' أو اشتريه بسعر أرخص من الجيران 🏘️!':'')+(G.lv>=11?' وكمان بص في الجريدة 📰.':'')]);
 else if(s.indexOf('ممتلئ')>=0)adv('full',['المخزن اتملى! بيع الفائض في 🏪 متجر الطريق أو من زر البيع 💰، أو وسّعه بالأدوات من السايلو أو المخزن.',toolWays()]);
 else if(s.indexOf('غير متوفرة لإزالة')>=0)adv('notool',['ناقصك أداة علشان تشيل الصخرة أو الشجرة دي.',toolWays()]);
-else if(/^تحتاج .*لإطعامه/.test(s))adv('nofeed',['الحيوان جعان ومعندكش أكله. هتلاقي العلف في 🛒 المتجر، أو اصنعه في مصنع العلف.']);
+else if(/^تحتاج .*لإطعامه/.test(s))adv('nofeed',['الحيوان جعان ومعندكش أكله. هتلاقي العلف في 🛒 المتجر، أو اصنعه في مصنع العلف (يفتح مستوى 3).']);
 };
 function onScr(x,y,z){var v=new THREE.Vector3(x,y,z).project(CM);return v.z<1&&Math.abs(v.x)<.9&&Math.abs(v.y)<.85}
+function lockNote(reqs){var miss=[];reqs.forEach(function(r){if(G.lv<r[0])miss.push(r[1]+' (يفتح مستوى '+r[0]+' من '+r[2]+')')});if(!miss.length)return null;return 'ملحوظة ليك: '+miss.join('، ')+' لسه مقفولين حالياً وهيتاحوا لما توصل لمستواهم، فدلوقتي تقدر تبيع إنتاجك في متجر الطريق 🏪 أو للزوار!'}
+var FAC_LIST=[
+{id:'f_fm',nm:'مصنع العلف 🌾',pr:600,lv:3,use:'يصنع أعلاف الحيوانات كلها من محاصيلك مجاناً بدل ما تشتريها، وبيخلي حيواناتك تنتج باستمرار! 🥣',alt:'ولو مستعجل تقدر تشتري العلف جاهز من المتجر 🛒 أو عروض اليوم.',reqs:[]},
+{id:'f_loom',nm:'النول 🧶',pr:650,lv:5,use:'يحوّل الصوف والقطن لأقمشة وأوشحة دافئة سعرها غالي جداً في متجر الطريق والسفن! 🧣',alt:'وكمان تقدر تلاقي منتجات النول أحياناً في أكشاك الجيران 🏘️ أو الجريدة 📰.',reqs:[[6,'السفينة 🚢','المرسى'],[11,'الجريدة 📰','الشريط العلوي']]},
+{id:'bk',nm:'المخبز 🥖',pr:500,lv:8,use:'يخبز القمح والتفاح والبيض لأشهى مخبوزات وكيك بربح أضعاف المحصول الخام! 🍰',alt:'وتقدر تشتري مخبوزات جاهزة من الجيران 🏘️ أو الجريدة 📰 لو احتجتها لطلب مستعجل.',reqs:[[11,'الجريدة 📰','الشريط العلوي']]},
+{id:'f_pop',nm:'مصنع الفشار 🍿',pr:750,lv:8,use:'يحوّل الذرة لفشار لذيذ ومقرمش مطلوب بكثرة في السفينة والقطار والزوار! 🍿',alt:'وتقدر تشتريه جاهز من أكشاك الجيران 🏘️ لو محتاج كمية سريعة.',reqs:[[26,'القطار 🚂','محطة القطار']]},
+{id:'dk',nm:'مصنع الألبان 🧀',pr:700,lv:10,use:'يحوّل اللبن لقشطة وزبدة وجبن — ودي مكونات أساسية لصناعة الكيك والحلويات والفشار بالزبدة! 🧈',alt:'وكمان تقدر تشتري منتجات الألبان من الجيران 🏘️ أو الجريدة 📰.',reqs:[[18,'مصنع الحلويات 🍫','المتجر'],[11,'الجريدة 📰','الشريط العلوي']]},
+{id:'f_sug',nm:'مصنع السكر 🍬',pr:900,lv:13,use:'ينتج السكر والكراميل والمربى — أساسية جداً للمخبز والحلويات والآيس كريم! 🍮',alt:'وتقدر تلاقي السكر والمربى عند الجيران 🏘️ أو في الجريدة 📰.',reqs:[[15,'مصنع الآيس كريم 🍨','المتجر'],[18,'مصنع الحلويات 🍫','المتجر']]},
+{id:'f_jui',nm:'مصنع العصير 🧃',pr:800,lv:13,use:'يعصر الفواكه والطماطم لعصائر منعشة سعرها مرتفع جداً في الطائرة والبلدة! 🍹',alt:'وكمان تقدر تشتري العصائر من الجيران 🏘️ أو الجريدة 📰.',reqs:[[21,'البلدة 🏙️','الشريط العلوي'],[31,'الطائرة ✈️','المطار']]},
+{id:'f_sew',nm:'ماكينة الخياطة 🧵',pr:1100,lv:13,use:'تخيط الأقمشة والفراء لقبعات وسترات وفساتين ملكية بتكسبك ثروة حقيقية! 👗',alt:'وتقدر تلاقيها أحياناً في إعلانات الجريدة 📰.',reqs:[]},
+{id:'mn',nm:'المنجم ⛏️',pr:1200,lv:15,use:'يستخرج الفحم والمعادن النادرة وأدوات التطوير والألماس 💎 لصهر السبائك الذهبية!',alt:'وكمان الأدوات بتيجي من القطار والسفينة وصناديق الكنز.',reqs:[[20,'مصهر المعادن 🔥','المتجر'],[26,'القطار 🚂','محطة القطار']]},
+{id:'f_ice',nm:'مصنع الآيس كريم 🍨',pr:1600,lv:15,use:'يصنع آيس كريم الفانيليا والفراولة الفاخر بأرباح خيالية في الطائرة والبلدة! 🍧',alt:'وتقدر تشتريه جاهز من الجيران 🏘️ لو محتاج تكمل طلب.',reqs:[[21,'البلدة 🏙️','الشريط العلوي'],[31,'الطائرة ✈️','المطار']]},
+{id:'f_grl',nm:'الشواية 🍖',pr:1300,lv:15,use:'تجهّز وجبات مشوية شهية وبان كيك بالعسل مطلوبين في البلدة والطائرة! 🥞',alt:'وتقدر تشتريها جاهزة من الجيران 🏘️ أو الجريدة 📰.',reqs:[[20,'مصنع العسل 🍯','المتجر'],[21,'البلدة 🏙️','الشريط العلوي'],[31,'الطائرة ✈️','المطار']]},
+{id:'f_cnd',nm:'مصنع الحلويات 🍫',pr:1800,lv:18,use:'يصنع التوفي والمصاصات الفاخرة بأعلى عائد دهب وخبرة في اللعبة! 🍭',alt:'وتقدر تلاقي الحلويات في الجريدة 📰 أو عند الجيران 🏘️.',reqs:[]},
+{id:'f_smel',nm:'مصهر المعادن 🔥',pr:1500,lv:20,use:'يصهر خامات المنجم لسبائك نحاس وفضة وذهب تُستخدم في الجواهرجي والطائرة! 🟨',alt:'وتقدر تشتري السبائك أحياناً من الجريدة 📰.',reqs:[[25,'الجواهرجي 💍','المتجر'],[31,'الطائرة ✈️','المطار']]},
+{id:'f_hon',nm:'مصنع العسل 🍯',pr:1400,lv:20,use:'يحوّل أقراص العسل لعسل نقي وشمع عسل يدخل في أرقى الوصفات! 🕯️',alt:'وتقدر تشتري العسل من مزارع الجيران 🏘️.',reqs:[]},
+{id:'f_snd',nm:'صانع الساندويتشات 🥪',pr:1700,lv:20,use:'يصنع ساندويتشات متنوعة مغذية ومربحة جداً في البلدة والوادي! 🥙',alt:'وتقدر تلاقيها في الجريدة 📰 أو عند الجيران 🏘️.',reqs:[[21,'البلدة 🏙️','الشريط العلوي']]},
+{id:'f_jew',nm:'الجواهرجي 💍',pr:2200,lv:25,use:'يصنع أغلى المجوهرات والتيجان الملكية في المزرعة كلها بأرباح أسطورية! 👑',alt:'وتقدر تلاقيها في الجريدة 📰.',reqs:[]}
+];
 function watch(){var d=G.gd;drps.forEach(function(p){if(TL[p.k]&&TIP[p.k]&&onScr(p.x,1.2,p.z))toolTip(p.k)});
 if(ACT_TOOL&&TL[ACT_TOOL]&&TIP[ACT_TOOL]&&(G.tl[ACT_TOOL]||0)>0)toolTip(ACT_TOOL);
 if(G.box){if(!d.told||!d.told.chest){camOff.x=G.box.x;camOff.z=G.box.z}adv('chest',['في صندوق كنز ظهر في المزرعة! 🧰 اضغط عليه بسرعة، جواه عملات وألماس وأدوات مفيدة.'])}
@@ -850,14 +878,17 @@ if(hasD&&hasW)adv(rk,['مكافأة الدخول اليومية 🎁 ولفّة 
 else if(hasD)adv(rk,['مكافأة الدخول اليومية 🎁 جاهزة ليك! افتح صندوق المكافآت على اليمين واضغط «استلم مكافأة اليوم».']);
 else adv(rk,['لفّتك المجانية في عجلة الحظ 🎡 جاهزة دلوقتي! افتح صندوق المكافآت على اليمين واضغط «🎡 عجلة الحظ».'])}
 var totC=0;G.un.forEach(function(k){totC+=(G.inv[k]||0)});
-if(totC>=10&&d.step>=7)adv('rs10',['ما شاء الله! بقى عندك أكتر من 10 محاصيل في السايلو 🌾!','تقدر تستثمرهم دلوقتي في 🏪 متجر الطريق (الكشك الخشبي جنب الحقول): اعرضهم للبيع بسعر غالي عشان تكسب أرباح مضاعفة وتجمع فلوس تبني بيها المصانع!']);
-var facs=[['bk','المخبز 🥖',500,8],['dk','مصنع الألبان 🧀',700,10],['mn','المنجم ⛏️',1200,15]];
-Object.keys(FAC).forEach(function(f){facs.push(['f_'+f,FAC[f].n+' '+FAC[f].e,FAC[f].c,FAC[f].lv])});
-for(var fi=0;fi<facs.length;fi++){var fc=facs[fi],id=fc[0],nm=fc[1],pr=fc[2],lv=fc[3],built=(id=='bk'?G.bk:id=='dk'?G.dk:id=='mn'?G.mn:G.fb[id.slice(2)]);
-if(G.lv>=lv&&!built){if(G.coins<pr)adv('fn_'+id,['فتح معاك '+nm+' في المتجر! 🎉','سعره '+pr+'💰 ولسه معاك '+G.coins+'💰: ازرع واحصد وبيع في 🏪 متجر الطريق أو سلّم طلبات لوحة المهام 📋 عشان تجمع تمنه بسرعة!']);
-else adv('fb_'+id,['مبروك! معاك فلوس كفاية دلوقتي لشراء '+nm+' ('+pr+'💰)! 🥳','افتح 🛒 المتجر -> تبويب 🏭 مصانع وابنيه في مزرعتك عشان تبدأ تصنع منتجات غالية وتضاعف أرباحك!']);break}}
-if(G.bk&&!d.bk_done){if(G.st.m>0)d.bk_done=1;else adv('bk_use',['مبروك بناء المخبز 🥖! اضغط على مبنى المخبز في مزرعتك وابدأ اخبز أول رغيف خبز 🍞 عشان تبيعه وتجني أرباحه!'])}
-var h=Math.floor((G.st.h||0)/30);if(d.hm==null)d.hm=h;if(h>d.hm){d.hm=h;rawToast('🌾 مكافأة المزارع النشيط: '+giveTools(1))}}
+if(totC>=10&&d.step>=11)adv('rs10',['ما شاء الله! بقى عندك أكتر من 10 محاصيل في السايلو 🌾!','تقدر تستثمرهم دلوقتي في 🏪 متجر الطريق (الكشك الخشبي جنب الحقول): اعرضهم للبيع بسعر غالي عشان تكسب أرباح مضاعفة وتجمع فلوس تبني بيها المصانع!']);
+if(d.step>=STEPS.length&&!d.ftrack){for(var fi=0;fi<FAC_LIST.length;fi++){var fc=FAC_LIST[fi],built=(fc.id=='bk'?G.bk:fc.id=='dk'?G.dk:fc.id=='mn'?G.mn:G.fb[fc.id.slice(2)]);
+if(G.lv>=fc.lv&&!built&&(!d.fdone||!d.fdone[fc.id])){d.ftrack={id:fc.id,nm:fc.nm,pr:fc.pr,use:fc.use,alt:fc.alt,reqs:fc.reqs||[],st:0,m0:G.st.m||0};save();break}}}
+if(d.ftrack){var ft=d.ftrack,built=(ft.id=='bk'?G.bk:ft.id=='dk'?G.dk:ft.id=='mn'?G.mn:G.fb[ft.id.slice(2)]);
+if(!built){if(G.coins<ft.pr){if(ft.st!=1){ft.st=1;sayNow(['خبر حلو! فتح معاك '+ft.nm+' في المتجر! 🎉','سعره '+ft.pr+'💰 ولسه معاك '+G.coins+'💰: ازرع واحصد وبيع في 🏪 متجر الطريق أو للزوار وسلّم طلبات اللوحة 📋 عشان تجمع تمنه بسرعة وهجيلك أول ما فلوسك تكمل!']);save()}}
+else if(ft.st!=2){ft.st=2;sayNow(['مبروك! معاك فلوس كفاية دلوقتي لشراء '+ft.nm+' ('+ft.pr+'💰)! 🥳','افتح 🛒 المتجر -> تبويب 🏭 مصانع وابنيه في مزرعتك عشان نبدأ نشغّله سوا!']);save()}}
+else{var p=facPos(ft.id),qLen=(ft.id=='bk'?G.bq.length:ft.id=='dk'?G.dq.length:ft.id=='mn'?(G.mn.cd>0?1:0):(G.fq[ft.id.slice(2)]||[]).length);
+if(ft.st<3){ft.st=3;camOff.x=p.x;camOff.z=p.z;sayNow(['الله ينور! بنيت '+ft.nm+' بنجاح! 🏗️✨','اضغط على مبنى '+ft.nm+' في مزرعتك وابدأ اصنع أول منتج ليك!']);save()}
+else if(ft.st==3&&qLen>0){ft.st=4;sayNow(['عاش يا فنان! ⏳ المكنة اشتغلت وبتجهّز الإنتاج، أول ما يخلص اضغط «استلم الجاهز» عشان تاخد إنتاجك وخبرتك!']);save()}
+else if(ft.st>=3&&((G.st.m||0)>ft.m0||(ft.id=='mn'&&G.mn.cd>0)||(ft.id=='f_fm'&&((G.feeds.sheep||0)>4||(G.feeds.hen||0)>4)))){d.fdone=d.fdone||{};d.fdone[ft.id]=1;d.ftrack=null;var fin=['مبروك أول إنتاج من '+ft.nm+'! 🎊',ft.use],ln=lockNote(ft.reqs||[]);if(ln)fin.push(ln);fin.push(ft.alt);sayNow(fin);save()}}}
+var h=Math.floor((G.st.h||0)/30);if(d.hm==null)d.hm=h;if(h>d.hm){d.hm=h;var gt2=giveTools(1),tmsg=['🌾 مكافأة المزارع النشيط: كسبت أداة تطوير '+gt2+'!'];if(G.lv<15)tmsg.push('ملحوظة: تقدر تلاقي أدوات أكتر من الحصاد وصناديق الكنز، وكمان لما يفتح معاك المنجم ⛏️ في مستوى 15 والقطار 🚂 في مستوى 26!');sayNow(tmsg)}}
 var dn=null,hitV=new THREE.Vector3();
 function bx(a,b,c,e,f,g){return new THREE.Box3(new THREE.Vector3(a,b,c),new THREE.Vector3(e,f,g))}
 addEventListener('pointerdown',function(e){dn=null;if(e.target!==R.domElement||EDIT_M||ACT_TOOL||DEC_P||PEN_P||!$('#md').classList.contains('h'))return;
@@ -884,7 +915,7 @@ G.tut=99;var d=G.gd;
 ctx(d);
 if(d.step<STEPS.length&&STEPS[d.step][1]()){d.step++;d.said=-1;if(box&&!box.classList.contains('h'))box.classList.add('h');save()}
 var vi=G.vis.findIndex(function(v){return v.st==1&&!v.fz&&(G.inv[v.k]||0)>=v.n});
-if(vi>=0&&!d.vsold&&box.classList.contains('h')&&$('#md').classList.contains('h')){var v=G.vis[vi];v.fz=1;d.vhint=v.k+':'+v.n;if(!d.vis){d.vis=1;say(['الزائر وصل عند بيتك! 🧑 اضغط عليه عشان تبيع له وتكسب دهب وخبرة.']);return}toast('🌾 فزاع: في زائر وصل، شوف طلبه!')}
+if(vi>=0&&!d.vsold&&box.classList.contains('h')&&$('#md').classList.contains('h')){var v=G.vis[vi];v.fz=1;d.vhint=v.k+':'+v.n;if(!d.vis){d.vis=1;camOff.x=HM.x;camOff.z=HM.z+2;say(['الزائر وصل عند بيتك! 🧑 اضغط عليه عشان تبيع له وتكسب دهب وخبرة.']);return}toast('🌾 فزاع: في زائر وصل، شوف طلبه!')}
 var ready=d.mk.filter(function(s){return Date.now()>=s.at}),gs=$('#gsell');
 if(gs&&!!ready.length!=!!gs.querySelector('.rdot'))gs.innerHTML='💰'+(ready.length?'<i class="rdot"></i>':'');
 var nw=ready.filter(function(s){return !s.told});
@@ -894,8 +925,8 @@ if(!box.classList.contains('h'))return;
 if(!$('#md').classList.contains('h'))return;
 if(d.q&&d.q.length){say(d.q);return}
 watch();if(d.adv&&d.adv.length){say(d.adv.shift());save();return}
-if(d.step<STEPS.length){var st=STEPS[d.step];if(d.said!=d.step){d.said=d.step;if(st[0]&&st[0].length){say(st[0]);save();return}}return}
-if(d.seen<G.lv){var l=++d.seen,m=[],u=U.filter(function(x){return x[0]==l})[0],w=news(l);if(u)m=u[1].slice();if(w.length)m.push('🎉 مستوى '+l+': فتح معاك '+w.join('، ')+'. يلا نشوفهم في 🛒 المتجر!');if(m.length){d.hint={4:'ngh',6:'ship',11:'news',16:'val',21:'twn',26:'trn',31:'air'}[l]||(w.length?'shop':null);say(m)}save()}},350);
+if(d.step<STEPS.length){var st=STEPS[d.step];if(d.said!=d.step){d.said=d.step;if(d.step==6||d.step==8){camOff.x=PEN.x;camOff.z=PEN.z}if(d.step==5||d.step==9){camOff.x=0;camOff.z=0}if(st[0]&&st[0].length){say(st[0]);save();return}}return}
+if(d.seen<G.lv){var l=++d.seen,m=[],u=U.filter(function(x){return x[0]==l})[0],w=news(l);if(u)m=u[1].slice();if(w.length)m.push('🎉 مستوى '+l+': فتح معاك '+w.join('، ')+'. يلا نشوفهم في 🛒 المتجر!');if(m.length){var hnt={4:'ngh',6:'ship',11:'news',16:'val',21:'twn',26:'trn',31:'air'}[l]||(w.length?'shop':null);d.hint=hnt;if(hnt=='ship'){camOff.x=35;camOff.z=4}else if(hnt=='trn'){camOff.x=14;camOff.z=19}else if(hnt=='air'){camOff.x=25;camOff.z=-8}say(m)}save()}},350);
 })();
 function hideMd(){$('#md').classList.add('h');PA=0}
 function kd(a){return !!(K[ST.kb[a]]||(ST.arrows&&K[ARW[a]]))}
