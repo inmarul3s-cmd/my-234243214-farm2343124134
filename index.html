@@ -400,7 +400,7 @@ var arch=mk(GC,gm,.25,.78,.25,0,.12,.24);arch.rotation.z=Math.PI/2;lid.add(arch)
 lid.add(mk(GB,gm,.82,.05,.54,0,.02,.24));ch.add(lid);OL=0;g.add(ch);
 for(var i=0;i<6;i++){var s=mk(GS,new THREE.MeshBasicMaterial({color:0xffffff}),.045,.045,.045,rnd(-.3,.3),.45+i*.12,rnd(-.22,.22));s.castShadow=false;g.add(s);sp.push(s)}
 g.userData.sparks=sp;g.position.set(x,0,z);return g}
-function openBox(){var b=G.box;if(!b)return;S.remove(boxM);boxM=null;G.box=null;var r=Math.random(),msg='';if(r<.45){var c=40+G.lv*15;G.coins+=c;msg=c+'💰'}else if(r<.7){G.gem+=1;msg='1💎'}else if(r<.88){G.fert+=2;msg='2🧪 سماد'}else{var tk=pick(Object.keys(TL));G.tl[tk]=(G.tl[tk]||0)+1;msg=TL[tk].e+' '+TL[tk].n}SFX('gem');toast('🎁 فتحت صندوق كنز: +'+msg);save();lastUI='';ui()}
+function openBox(){var b=G.box;if(!b)return;if(G.gd)G.gd.box1=1;S.remove(boxM);boxM=null;G.box=null;var r=Math.random(),msg='';if(r<.45){var c=40+G.lv*15;G.coins+=c;msg=c+'💰'}else if(r<.7){G.gem+=1;msg='1💎'}else if(r<.88){G.fert+=2;msg='2🧪 سماد'}else{var tk=pick(Object.keys(TL));G.tl[tk]=(G.tl[tk]||0)+1;msg=TL[tk].e+' '+TL[tk].n}SFX('gem');toast('🎁 فتحت صندوق كنز: +'+msg);save();lastUI='';ui()}
 function bvp(i){return{x:-10+i*2.4,z:HALF()+11.2}}
 function syncB(){while(bvs.length<G.bee.length){var p=bvp(bvs.length),g=new THREE.Group();OL=1;g.add(mk(GC,mt(0x7a4f2b),.12,.9,.12,0,.45,0));g.add(mk(GC,mt(0xf5b027,.6),.55,.75,.55,0,1.1,0));g.add(mk(GS,mt(0xd98a16),.52,.25,.52,0,1.5,0));g.add(mk(GS,mt(0x2b1a0c),.14,.14,.14,0,1.05,.52));OL=0;var ic=emo('🍯');ic.position.y=2.3;ic.visible=false;g.add(ic);g.userData.ic=ic;g.position.set(p.x,0,p.z);S.add(g);bvs.push(g);
 var bm=new THREE.Group();bm.add(mk(GS,mt(0xf5c518),.14,.11,.18,0,0,0));bm.add(mk(GS,mt(0x111111),.145,.115,.05,0,0,0));S.add(bm);bees.push({m:bm,a:Math.random()*6.28})}}
@@ -798,7 +798,8 @@ function rewFlow(md,close){var hasD=dailyAvail(),hasW=G.wh!=dkey();if(!hasD&&!ha
 function target(){var d=G.gd,md=!$('#md').classList.contains('h'),au=$('#auth');if(!d||(au&&!au.classList.contains('h')))return;
 if(box&&!box.classList.contains('h'))return;
 var close=md&&closeT(),s=d.step;
-if(d.mk.some(function(m){return Date.now()>=m.at})){if(!md)return q1('#gsell');var gc=q1('#md [data-gc]');if(gc)return gc}
+if(d.mk.some(function(m){return Date.now()>=m.at})){if(!md)return q1('#gsell');var gc=q1('#md [data-gc]');if(gc)return visBtn(gc)}
+if(!md&&G.box&&boxM&&!d.box1){var bv=new THREE.Vector3(G.box.x,.5,G.box.z).project(CM);if(bv.z<1&&Math.abs(bv.x)<.9&&Math.abs(bv.y)<.85)return{x:(bv.x+1)/2*innerWidth,y:(1-bv.y)/2*innerHeight}}
 if(md){var rf=rewFlow(md,close);if(rf&&rf!==close)return rf}
 if(!md&&s>=STEPS.length&&(dailyAvail()||G.wh!=dkey()))return q1('[data-u2="rew"]');
 if(!md&&d.vhint&&!d.vsold){var j=G.vis.findIndex(function(v){return v.st==1&&v.k+':'+v.n==d.vhint});if(j<0)d.vhint=null;else if(visMs[j]){var o=visMs[j].m||visMs[j],z=new THREE.Vector3(o.position.x,1,o.position.z).project(CM);if(Math.abs(z.x)<.9&&Math.abs(z.y)<.85)return{x:(z.x+1)/2*innerWidth,y:(1-z.y)/2*innerHeight}}}
@@ -841,7 +842,7 @@ else if(/^تحتاج .*لإطعامه/.test(s))adv('nofeed',['الحيوان ج�
 function onScr(x,y,z){var v=new THREE.Vector3(x,y,z).project(CM);return v.z<1&&Math.abs(v.x)<.9&&Math.abs(v.y)<.85}
 function watch(){var d=G.gd;drps.forEach(function(p){if(TL[p.k]&&TIP[p.k]&&onScr(p.x,1.2,p.z))toolTip(p.k)});
 if(ACT_TOOL&&TL[ACT_TOOL]&&TIP[ACT_TOOL]&&(G.tl[ACT_TOOL]||0)>0)toolTip(ACT_TOOL);
-if(G.box)adv('chest',['في صندوق كنز ظهر في المزرعة! 🧰 اضغط عليه بسرعة، جواه عملات وألماس وأدوات مفيدة.']);
+if(G.box){if(!d.told||!d.told.chest){camOff.x=G.box.x;camOff.z=G.box.z}adv('chest',['في صندوق كنز ظهر في المزرعة! 🧰 اضغط عليه بسرعة، جواه عملات وألماس وأدوات مفيدة.'])}
 if((G.fert||0)>0&&G.plots.some(function(p){return p.c&&p.t<CR[p.c].g}))adv('fert_tip',['معاك '+G.fert+' 🧪 سماد هدية! اضغط على أي محصول بينمو في الأرض، وبعدين اسحب أيقونة السماد من الشريط تحت نحو المحصول لتقليل وقت نموه للنصف ⚡']);
 var hasD=dailyAvail(),hasW=G.wh!=dkey();
 if(d.step>=STEPS.length&&(hasD||hasW)){var rk='rw_'+dkey()+'_'+(hasD?1:0)+(hasW?1:0);
