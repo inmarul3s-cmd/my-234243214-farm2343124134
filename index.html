@@ -70,8 +70,6 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
     border-radius: 7px !important;
     flex-shrink: 0 !important;
   }
-
-  /* الصندوق المستقل الجديد على شمال الشاشة */
   #left-tools {
     position: fixed !important;
     top: 6px !important;
@@ -92,8 +90,6 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
     border-radius: 8px !important;
     margin: 0 !important;
   }
-
-  /* عمود الأدوات على اليمين */
   #ut {
     top: 6px !important;
     right: 6px !important;
@@ -864,38 +860,39 @@ const MOBILE_ICONS = {
 };
 
 function setupMobileLayout() {
-  if (window.innerWidth <= 1024) {
-    const topBar = document.getElementById('top');
-    let leftBar = document.getElementById('left-tools');
-    if (!leftBar) {
-      leftBar = document.createElement('div');
-      leftBar.id = 'left-tools';
-      document.body.appendChild(leftBar);
-    }
+  if (window.innerWidth > 1024) return;
+  const topBar = document.getElementById('top');
+  if (!topBar) return;
 
-    Object.keys(MOBILE_ICONS).forEach(m => {
-      const btn = document.querySelector(`button[data-m="${m}"]`);
-      if (btn) {
-        if (btn.parentElement.id !== 'left-tools') leftBar.appendChild(btn);
-        // تثبيت الأيقونة ومنع اللعبة من كتابة نص طويل جواها
-        if (btn.innerHTML !== MOBILE_ICONS[m]) btn.innerHTML = MOBILE_ICONS[m];
-      }
-    });
-
-    const svBtn = document.getElementById('sv');
-    if (svBtn && svBtn.innerHTML !== '💾') svBtn.innerHTML = '💾';
-
-    const rewBtn = document.querySelector('#ut [data-u2="rew"]');
-    const achBtn = document.querySelector('#ut [data-u2="ach"]');
-    if (rewBtn && rewBtn.parentElement.id === 'ut') topBar.appendChild(rewBtn);
-    if (achBtn && achBtn.parentElement.id === 'ut') topBar.appendChild(achBtn);
+  let leftBar = document.getElementById('left-tools');
+  if (!leftBar) {
+    leftBar = document.createElement('div');
+    leftBar.id = 'left-tools';
+    document.body.appendChild(leftBar);
   }
-}
-setupMobileLayout();
-window.addEventListener('resize', setupMobileLayout);
-setInterval(setupMobileLayout, 100);
 
-// 2. زوم بصابعين يعمل 100% على شاشة اللعبة
+  Object.keys(MOBILE_ICONS).forEach(m => {
+    const btn = document.querySelector('button[data-m="' + m + '"]');
+    if (btn) {
+      if (btn.parentElement !== leftBar) leftBar.appendChild(btn);
+      if (btn.textContent !== MOBILE_ICONS[m]) btn.textContent = MOBILE_ICONS[m];
+    }
+  });
+
+  const svBtn = document.getElementById('sv');
+  if (svBtn && svBtn.textContent !== '💾') svBtn.textContent = '💾';
+
+  const rewBtn = document.querySelector('#ut [data-u2="rew"]');
+  const achBtn = document.querySelector('#ut [data-u2="ach"]');
+  if (rewBtn && rewBtn.parentElement !== topBar) topBar.appendChild(rewBtn);
+  if (achBtn && achBtn.parentElement !== topBar) topBar.appendChild(achBtn);
+}
+
+window.addEventListener('DOMContentLoaded', setupMobileLayout);
+window.addEventListener('load', setupMobileLayout);
+window.addEventListener('resize', setupMobileLayout);
+setInterval(setupMobileLayout, 800);
+
 let lastPinchDist = null;
 document.addEventListener('touchstart', (e) => {
   if (e.touches.length === 2) {
@@ -930,7 +927,6 @@ document.addEventListener('touchend', () => {
   lastPinchDist = null;
 });
 
-// 3. لف الشاشة بالعرض تلقائياً عند الضغط على ملء الشاشة
 document.addEventListener('fullscreenchange', async () => {
   if (document.fullscreenElement && screen.orientation && screen.orientation.lock) {
     try {
