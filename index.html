@@ -43,7 +43,7 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
     background: rgba(42, 30, 18, 0.94) !important;
     border: 2px solid #5c3d22 !important;
     border-radius: 20px !important;
-    padding: 3px 10px !important;
+    padding: 3px 12px !important;
     left: 44px !important;
     right: 44px !important;
     width: auto !important;
@@ -53,10 +53,14 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
     overflow-x: auto !important;
     white-space: nowrap !important;
     align-items: center !important;
-    justify-content: space-between !important;
-    gap: 6px !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
     scrollbar-width: none;
     z-index: 85 !important;
+  }
+  /* دفع أول زرار (الحفظ) للشمال عشان الموارد تتجمع جنب بعض على اليمين */
+  #sv {
+    margin-inline-start: auto !important;
   }
   #top::-webkit-scrollbar { display: none; }
 
