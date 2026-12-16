@@ -790,10 +790,11 @@ var hc=document.createElement('style');hc.textContent='#gh{position:fixed;z-inde
 var hand=document.createElement('div');hand.id='gh';hand.innerHTML='<svg viewBox="0 0 56 70"><path d="M22 6q6-9 12 0v24q12-4 18 3 3 16-8 27H17Q6 50 3 36q3-7 12 1l7 6z" fill="#d9a55c" stroke="#6b451d" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 31v9M43 32v9M22 44q9 7 24 2" stroke="#6b451d" stroke-width="2" stroke-dasharray="3 3" fill="none"/><path d="M16 58h29v9H16z" fill="#c8503c" stroke="#6b451d" stroke-width="2"/><path d="M19 67l-4 3M28 67v3M38 67l4 3" stroke="#e8b83e" stroke-width="3"/></svg>';document.body.appendChild(hand);
 function q1(s){var e=document.querySelector(s);return e&&e.getClientRects().length&&!e.disabled?e:null}
 function plot(ok){for(var i=0;i<G.plots.length;i++)if(pl[i]&&ok(G.plots[i])){var p=pl[i].g.position,v=new THREE.Vector3(p.x,.3,p.z).project(CM);if(Math.abs(v.x)<.9&&Math.abs(v.y)<.85)return{x:(v.x+1)/2*innerWidth,y:(1-v.y)/2*innerHeight}}}
-function inV(el){var b=$('#bx');if(!el||!b)return true;var r=el.getBoundingClientRect(),c=b.getBoundingClientRect();return r.top>=c.top-2&&r.bottom<=c.bottom+2}
-function closeT(){var c=q1('#md [data-x]');if(!c)return null;if(inV(c))return c;var r=$('#bx').getBoundingClientRect();return{swipe:1,x:r.left+r.width/2-28,y:r.top+r.height*.72}}
+function inV(el){var b=$('#bx');if(!el||!b)return true;var r=el.getBoundingClientRect(),c=b.getBoundingClientRect();return r.top>=c.top-2&&r.bottom<=Math.min(c.bottom,innerHeight)-8}
+function visBtn(el){if(!el)return null;if(inV(el))return el;var r=$('#bx').getBoundingClientRect();return{swipe:1,x:r.left+r.width/2-28,y:Math.min(r.bottom,innerHeight)-70}}
+function closeT(){return visBtn(q1('#md [data-x]'))}
 function seedFlow(md,close){if(md)return close;if(G.sel!='wheat')return q1('#seeds [data-s="wheat"]');return plot(function(p){return!p.c})}
-function rewFlow(md,close){var hasD=dailyAvail(),hasW=G.wh!=dkey();if(!hasD&&!hasW)return md?close:null;if(!md)return q1('[data-u2="rew"]');if(hasD){var dr=q1('#md [data-dr]');if(dr)return dr}if(hasW){if(q1('#whl')){var sp=q1('#md [data-spin="free"]');if(sp)return sp;return null}var wl=q1('#md [data-wl]');if(wl)return wl}return null}
+function rewFlow(md,close){var hasD=dailyAvail(),hasW=G.wh!=dkey();if(!hasD&&!hasW)return md?close:null;if(!md)return q1('[data-u2="rew"]');if(hasD){var dr=q1('#md [data-dr]');if(dr)return visBtn(dr)}if(hasW){if(q1('#whl')){var sp=q1('#md [data-spin="free"]');if(sp)return visBtn(sp);return null}var wl=q1('#md [data-wl]');if(wl)return visBtn(wl)}return null}
 function target(){var d=G.gd,md=!$('#md').classList.contains('h'),au=$('#auth');if(!d||(au&&!au.classList.contains('h')))return;
 if(box&&!box.classList.contains('h'))return;
 var close=md&&closeT(),s=d.step;
@@ -808,7 +809,7 @@ if(s==0)return rewFlow(md,close);
 if(s==1)return rewFlow(md,close);
 if(s==2)return md?close:null;
 if(s==3)return md?close:q1('[data-u2="full"]');
-if(s==4){if((G.inv.wheat||0)>=6)return md?close:null;if(!md)return q1('button[data-m="shop"]');return q1('#md [data-a="cr_wheat"]')||q1('#md [data-tb="2"]')||close}
+if(s==4){if((G.inv.wheat||0)>=6)return md?close:null;if(!md)return q1('button[data-m="shop"]');return visBtn(q1('#md [data-a="cr_wheat"]'))||q1('#md [data-tb="2"]')||close}
 if(s==5)return seedFlow(md,close);
 if(s==6)return close||plot(function(p){return p.c&&p.t>=CR[p.c].g});
 if(s==7){if(!(G.inv.wheat>0))return md?close:null;return seedFlow(md,close)}
