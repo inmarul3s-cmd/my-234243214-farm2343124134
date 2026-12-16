@@ -60,17 +60,14 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
   #top button {
     pointer-events: auto !important;
     position: fixed !important;
-    left: -42vw !important;
+    left: 6px !important;
     width: 34px !important;
     height: 30px !important;
-    padding: 0 7px !important;
+    padding: 0 !important;
     font-size: 16px !important;
-    line-height: 30px !important;
-    overflow: hidden !important;
-    white-space: nowrap !important;
-    text-indent: 0 !important;
-    display: block !important;
-    text-align: right !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     border-radius: 10px !important;
     z-index: 90 !important;
   }
@@ -846,7 +843,27 @@ var last=performance.now();function loop(n){var dt=Math.min(.1,(n-last)/1000);la
 setInterval(save,20000);addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
 var _gok=0;try{_gok=sessionStorage.getItem('g_ok');sessionStorage.removeItem('g_ok')}catch(e){}if(!CUR_U&&G.fresh&&!_gok)authUI('in');if(G.fresh){modal('<h2>🌾 أهلاً في مزرعة الحصاد</h2><p style="line-height:1.8">الصعوبة: <b>متوسطة</b>.<br>🚶 تحرّك بـ <b>WASD</b> أو الأسهم، أو اضغط على الأرض وشخصيتك تمشي لحد هناك، أو اسحب على الشاشة لتحريك الكاميرا.<br>🌱 قف جنب الأرض واضغط زر التفاعل (أو <b>E</b> / المسافة) لتزرع أو تحصد.<br>🐑 قف جنب الخروف لتأكله أو تجمع صوفه. الحيوانات لازم تتأكل <b>علف</b> وإلا بتوقف الإنتاج — اشتريه من 🛒 المتجر.<br>🐦 اجري على الغربان والأرانب عشان تطردها.<br>🖐️ اضغط واسحب على عدة حقول لزرعها أو حصادها مرة واحدة.<br>💾 تقدمك بيتحفظ تلقائياً.</p>')}
 })();
-// 1. زوم بصابعين يعمل عن طريق محاكاة بكرة الماوس الموجودة في اللعبة
+// 1. إظهار الرموز بوضوح في الشريط الجانبي على الموبايل
+function fixMobileIcons() {
+  if (window.innerWidth <= 1024) {
+    document.querySelectorAll('#top button').forEach(btn => {
+      if (!btn.dataset.fullText) {
+        btn.dataset.fullText = btn.innerHTML;
+      }
+      // استخراج الإيموجي الأول من نص الزرار وعرضه لوحده بوضوح
+      const text = btn.textContent.trim();
+      const emojiMatch = text.match(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/u);
+      if (emojiMatch) {
+        btn.textContent = emojiMatch[0];
+      }
+    });
+  }
+}
+window.addEventListener('load', fixMobileIcons);
+window.addEventListener('resize', fixMobileIcons);
+setInterval(fixMobileIcons, 1000); // للتحديث لو فتح مستوى جديد (سفينة/طيارة/قطار)
+
+// 2. زوم بصابعين يعمل عن طريق محاكاة بكرة الماوس الموجودة في اللعبة
 let lastPinchDist = null;
 const gameCanvas = document.querySelector('canvas') || window;
 
@@ -880,7 +897,7 @@ window.addEventListener('touchend', () => {
   lastPinchDist = null;
 });
 
-// 2. لف الشاشة بالعرض تلقائياً عند الضغط على ملء الشاشة
+// 3. لف الشاشة بالعرض تلقائياً عند الضغط على ملء الشاشة
 document.addEventListener('fullscreenchange', async () => {
   if (document.fullscreenElement && screen.orientation && screen.orientation.lock) {
     try {
