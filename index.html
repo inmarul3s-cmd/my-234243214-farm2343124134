@@ -936,13 +936,7 @@ if(ft.st<3){ft.st=3;camOff.x=p.x;camOff.z=p.z;sayNow(['الله ينور! بني
 else if(ft.st==3&&qLen>0){ft.st=4;sayNow(['عاش يا فنان! ⏳ المكنة اشتغلت وبتجهّز الإنتاج، أول ما يخلص اضغط «استلم الجاهز» عشان تاخد إنتاجك وخبرتك!']);save()}
 else if(ft.st>=3&&((G.st.m||0)>ft.m0||(ft.id=='mn'&&G.mn.cd>0)||(ft.id=='f_fm'&&((G.feeds.sheep||0)>4||(G.feeds.hen||0)>4)))){d.fdone=d.fdone||{};d.fdone[ft.id]=1;d.ftrack=null;var fin=['مبروك أول إنتاج من '+ft.nm+'! 🎊',ft.use],ln=lockNote(ft.reqs||[]);if(ln)fin.push(ln);fin.push(ft.alt);sayNow(fin);save()}}}
 var h=Math.floor((G.st.h||0)/30);if(d.hm==null)d.hm=h;if(h>d.hm){d.hm=h;var gt2=giveTools(1),tmsg=['🌾 مكافأة المزارع النشيط: كسبت أداة تطوير '+gt2+'!'];if(G.lv<15)tmsg.push('ملحوظة: تقدر تلاقي أدوات أكتر من الحصاد وصناديق الكنز، وكمان لما يفتح معاك المنجم ⛏️ في مستوى 15 والقطار 🚂 في مستوى 26!');sayNow(tmsg)}}
-var dn=null,hitV=new THREE.Vector3();
-function bx(a,b,c,e,f,g){return new THREE.Box3(new THREE.Vector3(a,b,c),new THREE.Vector3(e,f,g))}
-addEventListener('pointerdown',function(e){dn=null;if(e.target!==R.domElement||EDIT_M||ACT_TOOL||DEC_P||PEN_P||FAC_P||!$('#md').classList.contains('h'))return;
-var rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),CM);
-var on=function(b){return !!rc.ray.intersectBox(b,hitV)},k=null;
-if(on(bx(SL.x-1.8,0,SL.z-1.8,SL.x+1.8,7,SL.z+1.8)))k=1;else if(on(bx(-1.1,0,SL.z-2.3,5.1,5.5,SL.z+2.5)))k=0;else if(on(bx(HM.x-3,0,HM.z-2.8,HM.x+3,4.5,HM.z+2.8))&&!on(bx(HM.x-1,0,HM.z-1,HM.x+1,4.5,HM.z+1)))k=0;
-if(k!==null)dn={x:e.clientX,y:e.clientY,k:k}},true);
+var dn=null;
 addEventListener('pointerup',function(e){var h=dn;dn=null;if(!h||Math.hypot(e.clientX-h.x,e.clientY-h.y)>8)return;setTimeout(function(){dest=null;goal=null;stoUI(h.k)},30)},true);
 function shopSell(){var h='<h2>💰 البيع السريع</h2>',any=0;Object.keys(G.inv).forEach(function(k){var r=itm(k),c=G.inv[k];if(!r||!r.s||c<1)return;any=1;var v=r.s*c;h+='<div class="r"><span>'+r.e+'</span><div><b>'+r.n+' ×'+c+'</b></div><button data-gs="'+k+':0">عادي '+v+'💰</button><button data-gs="'+k+':1">غالي '+Math.round(v*1.5)+'💰 (دقيقتين)</button></div>'});G.gd.mk.forEach(function(s,i){h+=Date.now()>=s.at?'<div class="r"><span>✅</span><div><b>اتباع '+s.n+'</b></div><button data-gc="'+i+'">استلم '+s.v+'💰</button></div>':'<p>⏳ بيتباع: '+s.n+' — '+s.v+'💰</p>'});modal(h+(any?'':'<p>المخزن فاضي، احصد الأول 🌾</p>'))}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b||!G.gd)return;var m=b.dataset.m;
@@ -1064,15 +1058,15 @@ for(var fi2=0;fi2<facs.length;fi2++){var fc2=facs[fi2];if(Math.abs(GP.x-fc2[1].x
 for(var di3=0;di3<G.dec.length;di3++){var dc3=G.dec[di3];if(Math.hypot(GP.x-dc3.x,GP.z-dc3.z)<1.2){MOVE_ITEM={t:'dec',i:di3};DEC_P=dc3.k;mkGhost('dec',dc3.k,1.5,1.5);updGhost(dc3.x,dc3.z);SFX('ui');toast('📦 اسحب '+DEC[dc3.k].n+' للمكان الجديد واضغط ✅ وضع هنا');PAN=1;return}}
 PAN=1;return}
 if(drps.length&&RC.ray.intersectPlane(PLANE,GP)){for(var di=drps.length-1;di>=0;di--){if(Math.hypot(GP.x-drps[di].x,GP.z-drps[di].z)<1.3){takeDrop(di);down=false;return}}}var h=RC.intersectObjects(AG.children,true);
-for(var i=0;i<h.length;i++){var o=h[i].object;while(o&&!o.userData.ent)o=o.parent;if(o){var u=o.userData;dest=null;camOff.set(0,0,0);goal=u.ent=='p'?{k:'pest',o:u.o}:u.ent=='s'?{k:'sheep',o:u.o}:u.ent=='n'?{k:'an',o:u.o,d:G[u.o.n][u.o.i]}:{k:'pet',o:u.o};return}}
+for(var i=0;i<h.length;i++){var o=h[i].object;while(o&&!o.userData.ent)o=o.parent;if(o){var u=o.userData;dest=null;goal=u.ent=='p'?{k:'pest',o:u.o}:u.ent=='s'?{k:'sheep',o:u.o}:u.ent=='n'?{k:'an',o:u.o,d:G[u.o.n][u.o.i]}:{k:'pet',o:u.o};return}}
 if(RC.ray.intersectPlane(PLANE,GP)){if(G.box&&Math.hypot(GP.x-G.box.x,GP.z-G.box.z)<1.25){openBox();return}for(var vi2=0;vi2<visMs.length;vi2++){if(G.vis[vi2]&&G.vis[vi2].st!=2&&G.vis[vi2].st!=3&&(Math.hypot(GP.x-visMs[vi2].x,GP.z-visMs[vi2].z)<1.7||Math.hypot(GP.x-visMs[vi2].x,GP.z-(visMs[vi2].z-1.2))<1.7)){SFX('vis');var ost=G.vis[vi2].st;G.vis[vi2].st=1;visUI(vi2);G.vis[vi2].st=ost;return}}}
 var hs=RC.intersectObjects(soils)[0];if(hs){var pi=hs.object.userData.i,pp=G.plots[pi];if(pp&&pp.c&&pp.t<CR[pp.c].g){if((G.fert||0)>0){ACT_TOOL='fert';toast('🧪 اسحب السماد من الشريط السفلي نحو المحصول لتسريعه')}else{ACT_TOOL=null;toast('⏳ '+Math.ceil(CR[pp.c].g-pp.t)+' ث · 🧪 السماد غير متوفر (اشتريه من المتجر)')}lastUI='';ui();return}ACT_TOOL=null;dest=null;DRG=1;DRG_M=!pp.c?'plant':'harv';dragPlot(pi);return}
-var hb=RC.intersectObjects(FG.children,true);for(var j=0;j<hb.length;j++){var p=hb[j].object.position,px=hb[j].point.x,pz=hb[j].point.z;
-if(Math.hypot(px-RS.x,pz-RS.z)<2.2){rsUI();return}
-if(Math.hypot(px-(HM.x+3.4),pz-(HM.z+1.5))<1.9||Math.hypot(px-TRK.x,pz-TRK.z)<2.1){ms();return}
-if(Math.abs(px-HM.x)<2.2&&pz>HM.z-1.8&&pz<HM.z+2.1){hmUI();return}
-if(Math.abs(px-HLP.x)<1.6&&pz>HLP.z-1.4&&pz<HLP.z+1.5){hlpUI();return}
-if(Math.hypot(px-SL.x,pz-SL.z)<1.6){stoUI(1);return}if(px>-1.1&&px<5.1&&pz>SL.z-2.3&&pz<SL.z+2.9){stoUI(0);return}
+var hb=RC.intersectObjects(FG.children,true);for(var j=0;j<hb.length;j++){var px=hb[j].point.x,py=hb[j].point.y,pz=hb[j].point.z;if(py<.25)continue;
+if(Math.hypot(px-RS.x,pz-RS.z)<1.6){rsUI();return}
+if(Math.hypot(px-(HM.x+3.4),pz-(HM.z+1.5))<1.2||Math.hypot(px-TRK.x,pz-TRK.z)<1.7){ms();return}
+if(Math.abs(px-HM.x)<=2.05&&Math.abs(pz-HM.z)<=1.65){hmUI();return}
+if(Math.abs(px-HLP.x)<=1.4&&Math.abs(pz-HLP.z)<=1.2){hlpUI();return}
+if(Math.hypot(px-SL.x,pz-SL.z)<=1.02){stoUI(1);return}if(px>=-.95&&px<=4.95&&Math.abs(pz-SL.z)<=2.15){stoUI(0);return}
 if(G.bk&&Math.hypot(px-BK.x,pz-BK.z)<2.4){bakUI();return}
 if(G.dk&&Math.hypot(px-DK.x,pz-DK.z)<2.4){darUI();return}
 if(G.mn&&Math.hypot(px-MN.x,pz-MN.z)<2.4){mineUI();return}
