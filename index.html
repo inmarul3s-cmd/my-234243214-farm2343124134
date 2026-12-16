@@ -52,60 +52,14 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
     top: 6px !important;
     display: inline-flex !important;
     flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    white-space: nowrap !important;
     align-items: center !important;
-    justify-content: center !important;
     gap: 7px !important;
-    scrollbar-width: none;
     z-index: 85 !important;
   }
-  #top::-webkit-scrollbar { display: none; }
-
-  #top span {
-    font-size: 11px !important;
-    flex-shrink: 0 !important;
-  }
-  #xb {
-    width: 40px !important;
-    height: 7px !important;
-    flex-shrink: 0 !important;
-  }
-
-  /* إلغاء التباعد التلقائي عشان كل عناصر البار العلوي تلزق جنب بعض */
+  #top span { font-size: 11px !important; flex-shrink: 0 !important; }
+  #xb { width: 40px !important; height: 7px !important; flex-shrink: 0 !important; }
   #top button, #top button ~ button {
-    margin-inline-start: 0 !important;
-    margin-inline-end: 0 !important;
-  }
-
-  /* أول 9 أزرار في عمود الشمال */
-  #top button:nth-of-type(-n+9) {
-    pointer-events: auto !important;
-    position: fixed !important;
-    left: 6px !important;
-    width: 32px !important;
-    height: 27px !important;
-    padding: 0 !important;
-    font-size: 15px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border-radius: 8px !important;
-    z-index: 90 !important;
-  }
-  #top button:nth-of-type(1) { top: 6px !important; }
-  #top button:nth-of-type(2) { top: 36px !important; }
-  #top button:nth-of-type(3) { top: 66px !important; }
-  #top button:nth-of-type(4) { top: 96px !important; }
-  #top button:nth-of-type(5) { top: 126px !important; }
-  #top button:nth-of-type(6) { top: 156px !important; }
-  #top button:nth-of-type(7) { top: 186px !important; }
-  #top button:nth-of-type(8) { top: 216px !important; }
-  #top button:nth-of-type(9) { top: 246px !important; }
-
-  /* زرار الحفظ 💾 + الهدية 🎁 + الإنجازات 🏆 جنب بعض جوه البار العلوي */
-  #sv, .top-moved-btn {
-    position: static !important;
+    margin: 0 !important;
     width: 26px !important;
     height: 24px !important;
     padding: 0 !important;
@@ -117,7 +71,29 @@ button.on{background:var(--accent);border-color:var(--accent);color:#2b1a00}butt
     flex-shrink: 0 !important;
   }
 
-  /* عمود الأدوات على اليمين (#ut) */
+  /* الصندوق المستقل الجديد على شمال الشاشة */
+  #left-tools {
+    position: fixed !important;
+    top: 6px !important;
+    left: 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    z-index: 90 !important;
+  }
+  #left-tools button {
+    width: 32px !important;
+    height: 27px !important;
+    padding: 0 !important;
+    font-size: 15px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+  }
+
+  /* عمود الأدوات على اليمين */
   #ut {
     top: 6px !important;
     right: 6px !important;
@@ -881,7 +857,7 @@ setInterval(save,20000);addEventListener('pagehide',save);document.addEventListe
 var _gok=0;try{_gok=sessionStorage.getItem('g_ok');sessionStorage.removeItem('g_ok')}catch(e){}if(!CUR_U&&G.fresh&&!_gok)authUI('in');if(G.fresh){modal('<h2>🌾 أهلاً في مزرعة الحصاد</h2><p style="line-height:1.8">الصعوبة: <b>متوسطة</b>.<br>🚶 تحرّك بـ <b>WASD</b> أو الأسهم، أو اضغط على الأرض وشخصيتك تمشي لحد هناك، أو اسحب على الشاشة لتحريك الكاميرا.<br>🌱 قف جنب الأرض واضغط زر التفاعل (أو <b>E</b> / المسافة) لتزرع أو تحصد.<br>🐑 قف جنب الخروف لتأكله أو تجمع صوفه. الحيوانات لازم تتأكل <b>علف</b> وإلا بتوقف الإنتاج — اشتريه من 🛒 المتجر.<br>🐦 اجري على الغربان والأرانب عشان تطردها.<br>🖐️ اضغط واسحب على عدة حقول لزرعها أو حصادها مرة واحدة.<br>💾 تقدمك بيتحفظ تلقائياً.</p>')}
 })();
 // 1. ترتيب الأيقونات ونقل الهدية والإنجازات للبار العلوي على الموبايل
-// 1. ضبط الأيقونات بدقة تامة ونقل الهدية والإنجازات للبار العلوي
+// نقل أزرار الشمال لصندوق مستقل بره البار العلوي عشان متتقصش أبداً
 const MOBILE_ICONS = {
   'prof': '🏡', 'shop': '🛒', 'news': '📰',
   'ship': '🚢', 'air': '✈️', 'trn': '🚂',
@@ -891,28 +867,30 @@ const MOBILE_ICONS = {
 function setupMobileLayout() {
   if (window.innerWidth <= 1024) {
     const topBar = document.getElementById('top');
-    const rewBtn = document.querySelector('#ut [data-u2="rew"]');
-    const achBtn = document.querySelector('#ut [data-u2="ach"]');
-    
-    if (rewBtn && rewBtn.parentElement.id === 'ut') {
-      rewBtn.classList.add('top-moved-btn');
-      topBar.appendChild(rewBtn);
-    }
-    if (achBtn && achBtn.parentElement.id === 'ut') {
-      achBtn.classList.add('top-moved-btn');
-      topBar.appendChild(achBtn);
+    let leftBar = document.getElementById('left-tools');
+    if (!leftBar) {
+      leftBar = document.createElement('div');
+      leftBar.id = 'left-tools';
+      document.body.appendChild(leftBar);
     }
 
-    // وضع الأيقونة الثابتة الواضحة لكل زرار في الشمال + زرار الحفظ
-    document.querySelectorAll('#top button').forEach(btn => {
-      if (btn.classList.contains('top-moved-btn')) return;
-      const m = btn.dataset.m;
-      if (m && MOBILE_ICONS[m]) {
+    // نقل الـ 9 أزرار لصندوق الشمال المستقل
+    Object.keys(MOBILE_ICONS).forEach(m => {
+      const btn = document.querySelector(`button[data-m="${m}"]`);
+      if (btn) {
+        if (btn.parentElement.id !== 'left-tools') leftBar.appendChild(btn);
         if (btn.textContent !== MOBILE_ICONS[m]) btn.textContent = MOBILE_ICONS[m];
-      } else if (btn.id === 'sv') {
-        if (btn.textContent !== '💾') btn.textContent = '💾';
       }
     });
+
+    // نقل الهدية والإنجازات للبار العلوي وتظبيط زرار الحفظ
+    const svBtn = document.getElementById('sv');
+    if (svBtn && svBtn.textContent !== '💾') svBtn.textContent = '💾';
+
+    const rewBtn = document.querySelector('#ut [data-u2="rew"]');
+    const achBtn = document.querySelector('#ut [data-u2="ach"]');
+    if (rewBtn && rewBtn.parentElement.id === 'ut') topBar.appendChild(rewBtn);
+    if (achBtn && achBtn.parentElement.id === 'ut') topBar.appendChild(achBtn);
   }
 }
 window.addEventListener('load', setupMobileLayout);
