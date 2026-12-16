@@ -6,6 +6,8 @@
 <title>مزرعة الحصاد</title>
 <meta name="claude:search" content="مزرعة الحصاد لعبة مزرعة ثلاثية الأبعاد بالعربية تشبه Hay Day. تزرع وتحصد محاصيل، وتشتري خرافاً وكلباً وقطة وعمالاً، وتطرد الغربان والأرانب التي تخرب المحاصيل، وتنجز مهام، وتوسّع مزرعتك، وتسلّم طلبات السفينة مقابل ألماس، وتربّي سمك في البحيرة. يُحفظ التقدم تلقائياً.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="three.min.js"></script>
 <style>
 :root{--panel:#fff6dc;--ink:#3b2a14;--accent:#f2a20c;--line:#d9c08a;
@@ -208,7 +210,8 @@ function valFuel(m){var v=G.val;if(m=='w'){if((G.inv.wheat||0)<5)return;G.inv.wh
 function valShop(k){var v=G.val;if(k=='gem'&&v.tok.r>=4&&v.tok.b>=4&&v.tok.g>=4){v.tok.r-=4;v.tok.b-=4;v.tok.g-=4;G.gem+=3;G.coins+=150;toast('💎 استبدلت الرموز بـ 3💎 + 150💰!')}else if(k=='tl'&&v.tok.r>=3&&v.tok.b>=3&&v.tok.g>=3){v.tok.r-=3;v.tok.b-=3;v.tok.g-=3;var t=pick(Object.keys(TL));G.tl[t]=(G.tl[t]||0)+2;toast('🧰 حصلت على '+TL[t].e+'×2!')}save();lastUI='';ui();valUI()}
 function save(){if(NOSAVE)return true;G.at=Date.now();delete G.fresh;try{localStorage.setItem(KEY,JSON.stringify(G));return true}catch(e){return false}}
 /* ---------- scene & enhanced visuals ---------- */
-var R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(2,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;document.body.prepend(R.domElement);
+var isMob=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+var R=new THREE.WebGLRenderer({antialias:!isMob,powerPreference:'default'});R.setPixelRatio(isMob?1:Math.min(2,devicePixelRatio));R.shadowMap.enabled=!isMob;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;document.body.prepend(R.domElement);
 var S=new THREE.Scene();S.background=new THREE.Color(0x9bd6ff);S.fog=new THREE.FogExp2(0xc9e9ff,.0085);
 var CM=new THREE.PerspectiveCamera(42,1,.1,220);
 var HEMI=new THREE.HemisphereLight(0xdff2ff,0x4c8c2b,.75);S.add(HEMI);
